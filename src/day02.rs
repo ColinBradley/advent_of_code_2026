@@ -25,6 +25,19 @@ pub fn part2(input: &str) -> u64 {
     part1(&characters.iter().collect::<String>())
 }
 
+pub fn part2_smart(input: &str) -> u64 {
+    let n = input.chars().count() as u64;
+    match input
+        .chars()
+        .map(get_character_index)
+        .filter(|&i| i != 0)
+        .min()
+    {
+        Some(m) => 6 * n - (6 - m),
+        None => 6 * n,
+    }
+}
+
 fn get_character_index(character: char) -> u64 {
     match character {
         'r' => 0,
@@ -63,10 +76,15 @@ mod tests {
         assert_eq!(part2("vrvbvg"), 33);
         assert_eq!(part2("groovyyoyo"), 55);
         assert_eq!(part2("roygbvroygbvroygbv"), 103);
+        assert_eq!(part2_smart("rybryb"), 32);
+        assert_eq!(part2_smart("vrvbvg"), 33);
+        assert_eq!(part2_smart("groovyyoyo"), 55);
+        assert_eq!(part2_smart("roygbvroygbvroygbv"), 103);
     }
 
     #[test]
     fn part2_input() {
-        assert_eq!(part2(INPUT), 0);
+        assert_eq!(part2(INPUT), 5539);
+        assert_eq!(part2_smart(INPUT), 5539);
     }
 }
