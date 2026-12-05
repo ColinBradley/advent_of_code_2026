@@ -1,0 +1,4 @@
+/target
+
+# Puzzle inputs are personal: the AoC author asks that they not be shared publicly.
+/inputs/*.txt

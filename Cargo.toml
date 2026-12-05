@@ -1,0 +1,10 @@
+[package]
+name = "advent_of_code_2026"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+# No doc comments with examples here, so skip the empty doctest pass on every `cargo test`.
+doctest = false
+
+[dependencies]
